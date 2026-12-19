@@ -1,0 +1,13 @@
+CineVerse Template — Licence
+
+Regular licence: you may use this template for ONE end project (one website), for yourself or for one client.
+You may modify it freely for that project.
+
+You may NOT: resell, redistribute, share or publish the source files (original or modified) as a template,
+theme, UI kit or in any other form that lets others reuse them; or use one licence for several websites.
+Buy one licence per website.
+
+Third-party services (Supabase, TMDB, hls.js, Google Fonts) have their own terms, which you must follow.
+You are responsible for the content you add to your site and for having the rights to show it.
+
+The template is provided "as is", without warranty of any kind.

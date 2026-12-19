@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVerse — Documentation</title>
+<style>body{font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#1d1b2e;background:#fff}
+h1{font-size:30px}h2{margin-top:32px;padding-top:8px;border-top:1px solid #e5e2f2;color:#2B1357}code{background:#f2effb;padding:1px 6px;border-radius:5px;font-size:.92em}
+li{margin:4px 0}@media(prefers-color-scheme:dark){body{background:#12101f;color:#ece9fb}h2{color:#b9a7ff;border-color:#2c2748}code{background:#221e3a}}</style></head><body><h1>CineVerse — Setup Guide</h1>
+<p>A futuristic discovery site (movies, anime, cartoons, donghua, K-dramas, series) with accounts, watchlist,
+a members/admin page and a built-in video player. Plain HTML/CSS/JS — no build step, free hosting.</p>
+<p>Time needed: about 30 minutes. All steps work from a phone or tablet.</p>
+<h2>What you need (all free)</h2>
+<ul>
+<li>A GitHub account (hosting, via GitHub Pages)</li>
+<li>A Supabase account (database and logins) — https://supabase.com</li>
+<li>Optional: a TMDB account for posters — https://www.themoviedb.org</li>
+</ul>
+<h2>Step 1 — Create the database</h2>
+<ol>
+<li>In Supabase, create a new project and wait for it to finish starting.</li>
+<li>Open <strong>SQL Editor &gt; New query</strong>. Paste and <strong>Run</strong> these files, ONE AT A TIME, in this order:</li>
+<li><code>supabase-setup.sql</code></li>
+<li><code>admin-setup.sql</code> (leave step 3 for later, see Step 4)</li>
+<li><code>admin-tools.sql</code></li>
+<li><code>video-setup.sql</code></li>
+<li>Each should say "Success". They are safe to run again.</li>
+</ol>
+<h2>Step 2 — Connect the site</h2>
+<ol>
+<li>In Supabase open <strong>Project Settings &gt; API</strong>.</li>
+<li>Copy the <strong>Project URL</strong> and the <strong>anon public</strong> key.</li>
+<li>Open <code>config.js</code> and replace the two PASTE values. Never use the <code>service_role</code> key.</li>
+<li>In Supabase <strong>Authentication &gt; URL Configuration</strong>, set <strong>Site URL</strong> to your final website address.</li>
+</ol>
+<h2>Step 3 — Put it online</h2>
+<ol>
+<li>Create a GitHub repository and upload ALL files in this folder (the folder is flat on purpose).</li>
+<li>Repository <strong>Settings &gt; Pages</strong>: deploy from the <code>main</code> branch, root folder.</li>
+<li>After a minute your site is live at <code>https://YOUR-NAME.github.io/REPO-NAME/</code>.</li>
+<li>Optional: in every <code>.html</code> file, replace <code>https://YOUR-SITE-URL/og-cover.png</code> with your real address
+   (use find-and-replace in any code editor). This only controls the preview image shown when your link is shared.</li>
+</ol>
+<h2>Step 4 — Make yourself admin</h2>
+<ol>
+<li>Open your site, go to Register and create your account.</li>
+<li>In <code>admin-setup.sql</code>, change <code>YOUR_EMAIL_HERE</code> to your email and run ONLY that last <code>update</code> statement.</li>
+<li>Sign in. An <strong>Admin</strong> link appears in the menu. Only admin accounts can open it, and this is enforced by the database.</li>
+</ol>
+<h2>Step 5 — Add titles</h2>
+<p>Admin page &gt; Titles tab, then add a title. Upload a poster or paste an image link, and add a video link per movie or episode.
+Delete the three sample titles in <code>catalogue.js</code> once you have real ones.</p>
+<h2>Posters from TMDB (optional)</h2>
+<p>Use your OWN TMDB API key (never share it). TMDB's commercial terms apply if you run ads or charge for Premium,
+and you must keep the TMDB attribution line the site shows. Do not copy TMDB's data into products you sell.</p>
+<h2>Premium members</h2>
+<p>Until you add payments, upgrade someone from <strong>Admin &gt; Members</strong> (switch plan to Premium).
+Premium members see no ads. Ads are shown by your own ad network code inside the <code>data-ad-slot</code> boxes.</p>
+<h2>Your content, your responsibility</h2>
+<p>You are responsible for every video you add. Only add content you own or have a licence to show.
+The video player embeds links; it does not host or license anything.</p>
+<h2>Make it yours</h2>
+<ul>
+<li>Prices: the Premium plan shows "Price TBD" in <code>subscription.html</code>. Replace it with your own prices.</li>
+<li>Name and logo: <code>logo.svg</code>, <code>logo-icon.svg</code>, <code>favicon.svg</code>, and the page text in the <code>.html</code> files.</li>
+<li>Colours and look: the variables at the top of <code>style.css</code>.</li>
+<li>Background images: the <code>background-*.jpg</code> files.</li>
+</ul></body></html>
